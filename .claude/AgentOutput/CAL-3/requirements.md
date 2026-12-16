@@ -69,4 +69,4 @@ All other open questions from the Stage 1 draft have been resolved by human clar
 | FR-006, BR-001 | (Confirmed, cross-ref CAL-2 AC-4) | Normalization before compare/store |
 
 ## Approval Status
-DRAFT INCORPORATING HUMAN CLARIFICATIONS — awaiting final stage-approval (APPROVE) from the user before Stage 2 (Architecture Design) may begin. This document itself has now been written to disk as requested by the coordinator after the user's answers to the open questions; however, per CLAUDE.md section 8, approval of the requirements artifact is a separate, explicit step and is not yet recorded. No git commit has been made and none should be made until separately authorized.
+APPROVED by the user on 2026-12-16 (user message: "approved", in response to the orchestrator's Stage 1 approval request for this artifact). This approval covers the content of this requirements.md only. It does not approve Stage 2 (Architecture Design), which requires a separate explicit go-ahead, and it does not authorize any commit, push or PR action. Remaining non-blocking open items (field-error wording, both-fields-invalid behaviour, concurrent saves) are deferred to Stage 2/5.

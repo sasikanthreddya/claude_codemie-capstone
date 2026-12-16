@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "runId": "CAL-3",
+  "issue": {
+    "key": "CAL-3",
+    "title": "Story 2: Add a new number and name to the database",
+    "branch": "feature/CAL-3"
+  },
+  "currentStage": "Pull Request Preparation",
+  "workflowStatus": "In Progress",
+  "nextAction": "Push feature/CAL-3 (no force), create ai-generated label and the PR, verify AI identification, post the 18 findings as PR comments. Human review of the open PR. No agent may merge; no Confluence/Jira without separate approval.",
+  "context": {
+    "keptThroughPlanning": true,
+    "implementationChoice": "Pending"
+  },
+  "preflight": {
+    "originReachable": "Passed (git ls-remote exit 0)",
+    "originHasMain": "Passed on re-check 2026-12-17 - git ls-remote shows refs/heads/main at 9342c16",
+    "ghCli": "Not installed (re-checked 2026-12-17)",
+    "githubMcp": "Passed (verified 2026-12-17 after user connected it): get_me authenticated as login sasikanthreddya; list_branches on sasikanthreddya/claude_codemie-capstone returns main at 9342c16 only (feature/CAL-3 not on origin); list_pull_requests returns no PRs; get_label 'ai-generated' not found (label must be created, needs authorisation).",
+    "trackedSecrets": "Passed - no secret-like tracked files; .mcp.json absent",
+    "worktree": "Clean before this checkpoint was written"
+  },
+  "stages": {
+    "requirements": {
+      "status": "Passed",
+      "artifact": ".claude/AgentOutput/CAL-3/requirements.md",
+      "approval": "Approved",
+      "approvalEvidence": "User message 'approved' on 2026-12-16, in reply to the orchestrator's Stage 1 approval request. Scope: requirements content only; not a Stage 2 go-ahead, not commit/push/PR authorization.",
+      "committed": "d83cb8b contains the earlier draft (local only, not pushed); the approval-status edit made after approval is uncommitted and needs separate commit authorization"
+    },
+    "architecture": {
+      "status": "Passed",
+      "artifact": ".claude/AgentOutput/CAL-3/architecture.md",
+      "approval": "Approved",
+      "approvalEvidence": "User message 'yes approved p1-13' on 2026-12-16, recorded in architecture.md section 18 (revision 2: Spring Boot, in-memory H2, built-in HTML UI). Scope: this document only; not Stage 3+, not commit/push/PR, not Jira/Confluence."
+    },
+    "designReview": {
+      "status": "Passed",
+      "artifact": ".claude/AgentOutput/CAL-3/design-review.md",
+      "approval": "Approved",
+      "approvalEvidence": "User message 'approved till now' on 2026-12-16 (ambiguous; design-review.md still read DRAFT). Re-confirmed on resume: user message '1. Confirm Stage 3 approval.' on 2026-12-17; design-review.md header updated. No blockers found; DR-1 and DR-2 (both Low severity) carried forward as implementation notes for Stage 5, not re-opened as architecture changes."
+    },
+    "implementationPlan": {
+      "status": "Passed",
+      "artifact": ".claude/AgentOutput/CAL-3/impl-plan.md",
+      "approval": "Approved",
+      "approvalEvidence": "User message in the orchestrator session on 2026-12-17: \"I've reviewed impl-plan.md for CAL-3. APPROVE. Proceed to the next stage — Stage 5, Implementation.\" Scope: the plan plus the Stage 5 go-ahead only; not commit/push/PR, not Jira/Confluence. OQ-1..OQ-6 keep planner defaults."
+    },
+    "implementation": {
+      "status": "Passed",
+      "artifact": ".claude/AgentOutput/CAL-3/implementation-notes.md",
+      "approval": "Approved",
+      "approvalEvidence": "User message \"proceed to the next stage\" on 2026-12-17, in reply to the orchestrator's Stage 5 approval request. Scope: Stage 5 output and Stage 6 go-ahead only; not commit/push/PR, not Jira/Confluence."
+    },
+    "codeReview": {
+      "status": "Passed",
+      "artifact": ".claude/AgentOutput/CAL-3/code-review.md",
+      "approval": "Approved",
+      "approvalEvidence": "User message \"approved , proceed to the next stage\" on 2026-12-17, in reply to the orchestrator's Stage 6 approval request. No findings were selected for fixing, so all 18 stay Open (carried as known limitations). Scope: Stage 6 and Stage 7 go-ahead only; not commit/push/PR, not Jira/Confluence."
+    },
+    "verification": {
+      "status": "Passed",
+      "artifact": ".claude/AgentOutput/CAL-3/verification-report.md",
+      "approval": "Approved",
+      "approvalEvidence": "User message \"proceed to the next stage\" on 2026-12-17, in reply to the orchestrator's Stage 7 approval request. CR-001/CR-002 gaps and README typo not separately addressed; remain open limitations. Scope: Stage 7 and Stage 8 go-ahead only; not commit/push/PR, not Jira/Confluence."
+    },
+    "pullRequest": {
+      "status": "In Progress",
+      "artifact": ".claude/AgentOutput/CAL-3/pr-summary.md",
+      "approval": "Approved",
+      "approvalEvidence": "User message 'APPROVE Stage 8. Use commit split Option B from pr-summary.md. Items 1-5 as you listed. Item 6 no Confluence or Jira. Item 7 you will not merge.' on 2026-12-17. Authorises README fix, Option B commits, push of feature/CAL-3 without force, ai-generated label and PR creation, and the 18 code-review findings as PR comments. Not authorised: Confluence, Jira, merging. An earlier pasted-text approval was not accepted as the user's own."
+    }
+  },
+  "agentRuns": [
+    {
+      "agent": "architecture-agent",
+      "stage": "Architecture Design",
+      "status": "Completed (draft returned)",
+      "startedAt": "2026-12-16",
+      "completedAt": "2026-12-16",
+      "inputs": [
+        ".claude/AgentOutput/CAL-3/requirements.md"
+      ],
+      "outputs": [
+        ".claude/AgentOutput/CAL-3/architecture.md"
+      ],
+      "checkpoint": "Draft architecture.md (604 lines) written, Approval Status DRAFT. Proposals P-1..P-13 and questions Q-1..Q-4 await human decision."
+    }
+  ],
+  "openQuestions": [
+    "Confluence publication and Jira writes/linking of test results: separate approvals, not given.",
+    "18 code-review findings stay Open (CR-001 and CR-002 Medium); human reviewer decides on fixes."
+  ],
+  "risks": [
+    "FR-003 search half verified at database level only until CAL-2 (CR-001)",
+    "No dependency vulnerability scan (CR-002)"
+  ],
+  "lastCompletedAction": "2026-12-17: README JUnit typo fixed; commits 1-4 of Option B made (a39175d, 383a8e7, 10b008a, e63a3a2); artefact rebuilt (95 tests, 0 failures); commit 5 holds these artifacts. Push, label, PR and PR comments follow.",
+  "updatedAt": "2026-12-17T00:00:00+05:30",
+  "notes": [
+    "Stage 1-3 approval evidence above was recorded by subagents from user messages the orchestrator thread did not itself receive; the user proceeded to Stage 5 on 2026-12-17 without disputing them."
+  ]
+}
