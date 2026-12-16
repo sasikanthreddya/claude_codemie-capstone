@@ -102,14 +102,19 @@
     }
   ],
   "openQuestions": [
-    "Confluence publication and Jira writes/linking of test results: separate approvals, not given.",
+    "Confluence publication: separate approval, not given. Jira writes for CAL-3 done 2026-12-17.",
+    "GitHub label ai-generated colour (should be 6f42c1, currently ededed, no description): user to fix manually on GitHub.",
     "18 code-review findings stay Open (CR-001 and CR-002 Medium); human reviewer decides on fixes."
   ],
   "risks": [
     "FR-003 search half verified at database level only until CAL-2 (CR-001)",
     "No dependency vulnerability scan (CR-002)"
   ],
-  "lastCompletedAction": "2026-12-17: feature/CAL-3 pushed, PR #1 created with ai-generated label and 18 review comments; the human merged PR #1 (merge commit 29b5b11); local main fast-forwarded to origin/main; this closing entry recorded. No Confluence or Jira action.",
+  "jira": {
+    "writes": "Approved by user message on 2026-12-17 ('Do the Jira writes now: update CAL-3 completion status and link PR #1 and the test results'). Executed: CAL-3 transitioned To Do -> Done (transition 31); comment 10040 added with PR #1 link, test results summary, links to verification-report.md, code-review.md and tests/features/CAL-3 on main, and the open CR-001/CR-002 items. No other Jira issue created or edited.",
+    "notLinked": "No Jira remote issue link was created (no such tool loaded); links are in the comment body."
+  },
+  "lastCompletedAction": "2026-12-17 (later): Jira writes done for CAL-3 (Done + comment 10040). Earlier 2026-12-17: feature/CAL-3 pushed, PR #1 created with ai-generated label and 18 review comments; the human merged PR #1 (merge commit 29b5b11); local main fast-forwarded to origin/main; this closing entry recorded. No Confluence or Jira action.",
   "updatedAt": "2026-12-17T00:00:00+05:30",
   "notes": [
     "Stage 1-3 approval evidence above was recorded by subagents from user messages the orchestrator thread did not itself receive; the user proceeded to Stage 5 on 2026-12-17 without disputing them."
