@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caller Identifier - Add a contact</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Caller Identifier</h1>
+    <h2>Add a contact</h2>
+
+    <form id="contact-form" novalidate>
+      <div class="field">
+        <label for="phone">Phone number</label>
+        <input id="phone" name="number" type="text" inputmode="tel" autocomplete="off"
+               placeholder="e.g. 98765 43210 or +91 9876543210" data-testid="phone-input">
+        <p id="number-error" class="field-error" data-testid="number-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="off" data-testid="name-input">
+        <p id="name-error" class="field-error" data-testid="name-error" hidden></p>
+      </div>
+
+      <button id="save" type="submit" data-testid="save-button">Save</button>
+    </form>
+
+    <!-- Three separate regions (DR-1): only one is populated at a time; all are cleared on each submit. -->
+    <p id="status-message" class="message message-success" role="status" data-testid="status-message" hidden></p>
+    <p id="duplicate-message" class="message message-warning" role="alert" data-testid="duplicate-message" hidden></p>
+    <p id="error-message" class="message message-error" role="alert" data-testid="error-message" hidden></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

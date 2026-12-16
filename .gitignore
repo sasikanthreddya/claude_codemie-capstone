@@ -25,3 +25,13 @@ node_modules/
 
 # Local session transcripts
 chat.txt
+
+# Build output and runtime data (CAL-3)
+target/
+dist/
+*.mv.db
+*.trace.db
+
+# Playwright / e2e output
+test-results/
+playwright-report/
