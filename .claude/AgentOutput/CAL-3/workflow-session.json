@@ -102,7 +102,7 @@
     }
   ],
   "openQuestions": [
-    "Confluence publication: separate approval, not given. Jira writes for CAL-3 done 2026-12-17.",
+    "Confluence publication and Jira linking done 2026-12-17 (see confluence block and jira block).",
     "GitHub label ai-generated colour (should be 6f42c1, currently ededed, no description): user to fix manually on GitHub.",
     "18 code-review findings stay Open (CR-001 and CR-002 Medium); human reviewer decides on fixes."
   ],
@@ -112,9 +112,27 @@
   ],
   "jira": {
     "writes": "Approved by user message on 2026-12-17 ('Do the Jira writes now: update CAL-3 completion status and link PR #1 and the test results'). Executed: CAL-3 transitioned To Do -> Done (transition 31); comment 10040 added with PR #1 link, test results summary, links to verification-report.md, code-review.md and tests/features/CAL-3 on main, and the open CR-001/CR-002 items. No other Jira issue created or edited.",
-    "notLinked": "No Jira remote issue link was created (no such tool loaded); links are in the comment body."
+    "notLinked": "No Jira remote issue link was created (no such tool loaded); links are in the comment body.",
+    "confluenceLinks": "Approved by user message on 2026-12-17. Comment 10040 edited in place (not a new comment): added links to the 9 Confluence pages; removed the line 'Confluence publication not done'. Rest of the comment unchanged."
   },
-  "lastCompletedAction": "2026-12-17 (later): Jira writes done for CAL-3 (Done + comment 10040). Earlier 2026-12-17: feature/CAL-3 pushed, PR #1 created with ai-generated label and 18 review comments; the human merged PR #1 (merge commit 29b5b11); local main fast-forwarded to origin/main; this closing entry recorded. No Confluence or Jira action.",
+  "confluence": {
+    "writes": "Approved by user message on 2026-12-17 ('Publish the CAL-3 docs to Confluence now - I approve it. Use the \"Software Development\" space.'). Executed 2026-12-17 in space SD (Software Development, id 229380): 5 new pages created, none existed before; no existing page edited; no Jira write.",
+    "pages": {
+      "parent": "https://sasikanthreddy215.atlassian.net/wiki/spaces/SD/pages/524289 (CAL-3 Add a New Number and Name - Documentation)",
+      "requirements": "https://sasikanthreddy215.atlassian.net/wiki/spaces/SD/pages/557057 (CAL-3 Requirements (FRD))",
+      "architecture": "https://sasikanthreddy215.atlassian.net/wiki/spaces/SD/pages/622593 (CAL-3 Architecture, HLD, LLD and Wireframes)",
+      "designReview": "https://sasikanthreddy215.atlassian.net/wiki/spaces/SD/pages/589825 (CAL-3 Design Review)",
+      "verificationReport": "https://sasikanthreddy215.atlassian.net/wiki/spaces/SD/pages/589843 (CAL-3 Verification Report)",
+      "implementationPlan": "https://sasikanthreddy215.atlassian.net/wiki/spaces/SD/pages/655361 (CAL-3 Implementation Plan)",
+      "implementationNotes": "https://sasikanthreddy215.atlassian.net/wiki/spaces/SD/pages/688129 (CAL-3 Implementation Notes)",
+      "codeReview": "https://sasikanthreddy215.atlassian.net/wiki/spaces/SD/pages/720897 (CAL-3 Code Review)",
+      "pullRequestSummary": "https://sasikanthreddy215.atlassian.net/wiki/spaces/SD/pages/655380 (CAL-3 Pull Request Summary)"
+    },
+    "followUp": "Second approval by user message on 2026-12-17 ('1yes, 2 and 3 - add the Confluence links to the Jira comment, and commit the session-file update'), read as yes to publishing the 4 remaining docs, yes to the Jira comment update, yes to committing this file. Executed: 4 more child pages created (8 children total); parent page 524289 edited to list them (version 2); Jira comment 10040 on CAL-3 edited in place to add the 9 Confluence links and drop the stale 'Confluence publication not done' line. The first PR Summary page create failed once (cloud id permission error) and succeeded on retry; no duplicate page was created.",
+    "notPublished": "workflow-session.json (internal workflow state)",
+    "limitations": "Pages are condensed Markdown copies; Mermaid diagrams are included as source text (Confluence does not render Mermaid natively); the repository Markdown files remain the source of truth."
+  },
+  "lastCompletedAction": "2026-12-17 (latest): all workflow docs published to Confluence space SD (parent 524289 plus 8 child pages) and linked from Jira CAL-3 comment 10040 (edited in place); this session-file update is committed per the user's approval. Earlier 2026-12-17: Jira writes done for CAL-3 (Done + comment 10040). Earlier 2026-12-17: feature/CAL-3 pushed, PR #1 created with ai-generated label and 18 review comments; the human merged PR #1 (merge commit 29b5b11); local main fast-forwarded to origin/main; this closing entry recorded. No Confluence or Jira action.",
   "updatedAt": "2026-12-17T00:00:00+05:30",
   "notes": [
     "Stage 1-3 approval evidence above was recorded by subagents from user messages the orchestrator thread did not itself receive; the user proceeded to Stage 5 on 2026-12-17 without disputing them."
