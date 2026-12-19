@@ -18,7 +18,7 @@ import com.calleridentifier.web.dto.ErrorResponse;
 import com.calleridentifier.web.dto.SaveContactRequest;
 import com.calleridentifier.web.dto.SaveContactResponse;
 
-/** The only API route in CAL-3: {@code POST /api/contacts}. There is deliberately no lookup route (P-14). */
+/** The save route: {@code POST /api/contacts}. The lookup route lives in {@link LookupController} (CAL-2). */
 @RestController
 @RequestMapping("/api/contacts")
 public class ContactController {

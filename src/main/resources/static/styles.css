@@ -129,3 +129,14 @@ button:disabled {
   background: var(--err-bg);
   color: var(--err-text);
 }
+
+/* CAL-2: separation between the Save and Search sections; a long saved name must not overflow the card. */
+section + section {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.message-name {
+  overflow-wrap: anywhere;
+}

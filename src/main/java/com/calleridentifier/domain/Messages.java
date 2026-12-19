@@ -9,6 +9,10 @@ public final class Messages {
     public static final String INVALID_NUMBER = "Phone number: enter a valid 10-digit number";
     public static final String INVALID_NAME = "Name: enter a name";
 
+    // CAL-2 lookup: fixed verbatim by Jira AC-2 / AC-3 (the invalid-number text differs from the Save form's on purpose).
+    public static final String LOOKUP_NOT_FOUND = "No name found for this number";
+    public static final String LOOKUP_INVALID_NUMBER = "Please enter a valid phone number";
+
     public static final String VALIDATION_SUMMARY = "Please correct the highlighted field(s)";
     public static final String BAD_REQUEST = "Request body must be valid JSON";
     public static final String UNSUPPORTED_MEDIA_TYPE = "Content-Type must be application/json";
