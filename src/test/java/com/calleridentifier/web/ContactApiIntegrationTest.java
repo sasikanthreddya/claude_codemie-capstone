@@ -262,15 +262,18 @@ class ContactApiIntegrationTest {
         for (HttpResponse<String> r : responses) {
             assertThat(r.headers().firstValue("Content-Security-Policy")).contains(
                     "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; "
-                            + "base-uri 'none'; frame-ancestors 'none'");
+                            + "base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
             assertThat(r.headers().firstValue("X-Content-Type-Options")).contains("nosniff");
             assertThat(r.headers().firstValue("Referrer-Policy")).contains("no-referrer");
         }
+        // CAL-2 hardening: the two API responses (save, malformed JSON) are no-store; the static page is not asserted.
+        assertThat(responses.get(1).headers().firstValue("Cache-Control")).contains("no-store");
+        assertThat(responses.get(2).headers().firstValue("Cache-Control")).contains("no-store");
     }
 
     @Test
-    void noLookupRouteExists() throws Exception {
-        // P-14: CAL-3 adds no lookup route. GET on the collection must not return contacts.
+    void noGetLookupRouteExists() throws Exception {
+        // P-14: there is still no GET lookup route (CAL-2 adds POST /api/contacts/lookup only). GET on the collection must not return contacts.
         HttpResponse<String> r = get(port, "/api/contacts");
         assertThat(r.statusCode()).isIn(404, 405);
         assertThat(get(port, "/api/contacts/9876543210").statusCode()).isEqualTo(404);
