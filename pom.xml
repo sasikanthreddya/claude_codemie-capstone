@@ -15,7 +15,7 @@
   <artifactId>caller-identifier</artifactId>
   <version>0.1.0</version>
   <name>caller-identifier</name>
-  <description>Caller Identifier - CAL-3: add a phone number and name</description>
+  <description>Caller Identifier - CAL-3: add a phone number and name; CAL-2: look up a caller's name by phone number</description>
 
   <properties>
     <java.version>21</java.version>

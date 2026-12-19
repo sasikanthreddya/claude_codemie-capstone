@@ -2,7 +2,7 @@
 .SYNOPSIS
   Runs the packaged Caller Identifier JAR from dist/ on this machine.
 .DESCRIPTION
-  Default address is 127.0.0.1:8080 (loopback only; the app has no authentication). Override the port
+  Default address is 127.0.0.1:6062 (loopback only; the app has no authentication). Override the port
   with -Port or the SERVER_PORT environment variable. Data is held in memory and is lost when the
   process stops. Run scripts\build.ps1 first.
 #>
@@ -19,7 +19,8 @@ if (-not $jar) {
 }
 
 if ($Port) { $env:SERVER_PORT = $Port }
-$shownPort = if ($env:SERVER_PORT) { $env:SERVER_PORT } else { '8080' }
+# The fallback must match server.port in src/main/resources/application.properties (it can drift).
+$shownPort = if ($env:SERVER_PORT) { $env:SERVER_PORT } else { '6062' }
 Write-Host "Starting $($jar.Name) on http://127.0.0.1:$shownPort/ (Ctrl+C to stop; data is lost on exit)"
 
 $ErrorActionPreference = 'Continue'   # JVM warnings on stderr must not abort the run
