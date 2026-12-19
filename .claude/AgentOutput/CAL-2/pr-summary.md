@@ -7,7 +7,7 @@
 | Stage | 8 - Pull Request Preparation (pr-agent) |
 | **Approval Status** | **DRAFT.** Stages 1-7 are approved by the user's own typed messages (Stage 7: "approved, proceed to Stage 8", 2026-12-19). Stage 8 is approved to PREPARE ONLY. Nothing here authorizes staging, a commit, a build, a push, a PR, a label creation, a Jira write or a Confluence publication. |
 
-Nothing has been staged, committed or pushed. No PR exists.
+Status update: see section 15 (execution record). The sections above describe the state when this summary was drafted.
 
 ## 1. Preflight (CLAUDE.md section 17), run read-only on 2026-12-19
 
@@ -226,3 +226,12 @@ The repository has no CHANGELOG file (none found); proposed entry for the PR bod
 2. How to provide GitHub access (the GitHub MCP token header is rejected; `gh` not installed).
 3. Authorization for each step in section 13, including creating the `ai-generated` label.
 4. Whether the LF/CRLF warning needs a `.gitattributes` or `core.autocrlf` decision before committing.
+
+## 15. Execution record (2026-12-19, after the commits)
+
+- Commits (4, explicit file names, Co-Authored-By: Claude Code trailer): 7fb692b artifacts, 5627282 production code, 8b6aeb4 tests, dde1355 docs/scripts/config. `CLAUDE.md`, `.claude/agents/sdlc-orchestrator.md` and `.vscode/` were deliberately left out (group 5).
+- Push: `feature/CAL-2` pushed with a normal push, no force; origin head dde1355 equals local HEAD after the push. Secret scan of the 4 commits: clean (pr-agent report).
+- PR: https://github.com/sasikanthreddya/claude_codemie-capstone/pull/2 , title `[AI-Generated] CAL-2: Look up a caller's name by phone number (run CAL-2)`, label `ai-generated`, base main, not merged. Title, label, head and base verified by reading the PR back from GitHub.
+- Build: `scripts\build.ps1` exit 0, BUILD SUCCESS, 187 tests 0 failures; `dist\caller-identifier-0.1.0.jar` and `dist\BUILD-INFO.json` (gitCommit dde1355). `dist\` is git-ignored, so the artefact is local only.
+- Local run: the jar was started on 127.0.0.1:6062 and probed with fake data: page 200 (CSP form-action 'none'); save 201; lookup of the saved number 200 found; `+91 98765-43210` 200 found; unsaved number 200 not found; `abc` and empty 400; GET on the lookup route 405; `Cache-Control: no-store` on every API response. The process was stopped by PID; nothing listens on 6062; the app log contains no numbers or names. `scripts\run-local.ps1` itself was not run (the same jar was launched directly).
+- Not done: Jira writes, Confluence publication, merge (humans only). Stage 8 itself still needs the user's typed approval.

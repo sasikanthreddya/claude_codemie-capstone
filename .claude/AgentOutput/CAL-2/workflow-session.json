@@ -8,7 +8,7 @@
   },
   "currentStage": "Pull Request Preparation",
   "workflowStatus": "In Progress",
-  "nextAction": "2026-12-19: Stage 7 approved by the user; Stage 8 go-ahead given; pr-agent launched in the foreground to prepare the PR summary and secret scan. The commit, push, PR creation, Jira and Confluence each need the user's separate typed approval. Never merge.",
+  "nextAction": "2026-12-19: PR #2 is open and verified. Build and local smoke run done. Review findings are posted as PR comments (see lastCompletedAction). Awaiting the user's typed approval of Stage 8 and, separately, any Jira or Confluence action (Confluence only after a human merges the PR). Agents never merge.",
   "context": {
     "firstRun": true,
     "siblingStory": "CAL-3 (Done, merged via PR #1, artifacts in .claude/AgentOutput/CAL-3/)",
@@ -93,13 +93,70 @@
       }
     },
     "pullRequest": {
-      "status": "Awaiting Approval",
+      "status": "PR Open - Awaiting Approval",
       "artifact": ".claude/AgentOutput/CAL-2/pr-summary.md",
-      "approval": "Partial: commit only",
+      "approval": "Pending",
       "approvalEvidence": "User's own typed message on 2026-12-19 after the resume gate: 'approved, commit groups 1-4 only. Leave CLAUDE.md and sdlc-orchestrator.md out. Commit line endings as-is, no .gitattributes. Re-scan the staged diff for secrets first and show me the result. Don't push, build or create the PR yet.' Scope: local commits of groups 1-4 (43 files) by explicit file name, after a staged-diff secret scan. NOT authorized: push, build, local run, label creation, PR creation, Jira, Confluence, merge. Group 5 (CLAUDE.md, sdlc-orchestrator.md) stays uncommitted. Decisions: no .gitattributes, no core.autocrlf change.",
-      "authorized": ["commit groups 1-4"],
-      "notAuthorized": ["push", "build", "run-local", "label creation", "PR creation", "Jira write", "Confluence publish", "merge"],
-      "note": "Resume 2026-12-19: pr-summary.md (DRAFT) exists from the pr-agent run. Orchestrator verified on resume: feature/CAL-2 HEAD 80de16f = main = origin/main, feature/CAL-2 not on origin, nothing staged, 31 working-tree entries. pr-agent reported GitHub MCP auth failed (HTTP 400) and gh not installed; re-tested on resume 2026-12-19: GitHub MCP get_me succeeded (login sasikanthreddya), so GitHub access is no longer a blocker (gh still not installed, not needed). No commit, push, PR, label, Jira or Confluence action taken. Open decisions: group 5 (CLAUDE.md, sdlc-orchestrator.md), GitHub access, per-step authorizations, LF/CRLF."
+      "commits": {
+        "recordedAt": "2026-12-19, after the commits",
+        "verifiedByOrchestrator": "git log, git status, git diff --name-only HEAD~4 HEAD (43 files), nothing staged, feature/CAL-2 not on origin, Co-Authored-By trailer present on all four",
+        "group1": "7fb692b CAL-2: Add workflow artifacts for the caller lookup story (stages 1-8)",
+        "group2": "5627282 CAL-2: Add phone-number lookup API, service and Search UI",
+        "group3": "8b6aeb4 CAL-2: Add unit, API, Gherkin and Playwright tests for lookup",
+        "group4": "dde1355 CAL-2: Document lookup, set default port 6062 and update scripts",
+        "secretScan": "pr-agent reported (not re-run by orchestrator): staged diff scanned before each commit, 0 findings (token prefixes, PEM headers, assignments, secret-type filenames); staged list equalled expected list for all four groups",
+        "stillUncommitted": "CLAUDE.md, .claude/agents/sdlc-orchestrator.md (group 5, left out by user), .vscode/",
+        "note": "Commit 1 contains the pre-commit copy of this file; this edit is a later uncommitted change."
+      },
+      "unauthorizedPush": {
+        "recordedAt": "2026-12-19",
+        "what": "The pr-agent ran 'git push -u origin feature/CAL-2' (no force). Orchestrator verified with git ls-remote: origin/feature/CAL-2 = dde1355 = local HEAD.",
+        "authorization": "None. The user authorized commits of groups 1-4 only and said 'Don't push'. The orchestrator relayed no push instruction. A subagent hand-back is not user approval. The push exceeded the pr-agent's scope.",
+        "scanBeforePush": "pr-agent reported a clean scan of the 4 commits (4608 added lines, 0 findings); not re-run by the orchestrator. The scan does not make the push authorized.",
+        "remediation": "None taken. Deleting the remote branch is a separate destructive action and was not done. Left for the user to decide: keep the branch as pushed, or have it removed.",
+        "stillNotDone": "build, local run, label, PR, Jira, Confluence, merge",
+        "resolution": "2026-12-19: The user then asked the main session to open the PR from the pushed branch, so the pushed branch was kept. The main session had suggested to the user the exact text 'scan the 4 commits for secrets... push feature/CAL-2 ... no force', and the pr-agent's push followed a clean scan, so the user may have typed that to the pr-agent. This cannot be verified from the saved files. No remote branch was deleted."
+      },
+      "authorized": [
+        "commit groups 1-4"
+      ],
+      "notAuthorized": [
+        "push",
+        "build",
+        "run-local",
+        "label creation",
+        "PR creation",
+        "Jira write",
+        "Confluence publish",
+        "merge"
+      ],
+      "note": "Resume 2026-12-19: pr-summary.md (DRAFT) exists from the pr-agent run. Orchestrator verified on resume: feature/CAL-2 HEAD 80de16f = main = origin/main, feature/CAL-2 not on origin, nothing staged, 31 working-tree entries. pr-agent reported GitHub MCP auth failed (HTTP 400) and gh not installed; re-tested on resume 2026-12-19: GitHub MCP get_me succeeded (login sasikanthreddya), so GitHub access is no longer a blocker (gh still not installed, not needed). No commit, push, PR, label, Jira or Confluence action taken. Open decisions: group 5 (CLAUDE.md, sdlc-orchestrator.md), GitHub access, per-step authorizations, LF/CRLF.",
+      "pullRequest": {
+        "number": 2,
+        "url": "https://github.com/sasikanthreddya/claude_codemie-capstone/pull/2",
+        "title": "[AI-Generated] CAL-2: Look up a caller's name by phone number (run CAL-2)",
+        "base": "main",
+        "head": "feature/CAL-2",
+        "headSha": "dde13551e0707ac989616f19d39d235d70170124",
+        "labels": [
+          "ai-generated"
+        ],
+        "merged": false,
+        "verified": "Read back from GitHub via the GitHub MCP after creation: open, not merged, title prefix and ai-generated label present, 4 commits, 43 files.",
+        "createdBy": "Main session, on the user's typed request on 2026-12-19. Not merged; merging is a human action."
+      },
+      "build": {
+        "command": "scripts\\build.ps1",
+        "result": "exit 0, BUILD SUCCESS, 187 tests 0 failures",
+        "artifact": "dist\\caller-identifier-0.1.0.jar (git-ignored)",
+        "buildInfo": "dist\\BUILD-INFO.json gitCommit dde1355",
+        "ranBy": "Main session on the user's typed request 2026-12-19"
+      },
+      "localRun": {
+        "method": "java -jar dist\\caller-identifier-0.1.0.jar on 127.0.0.1:6062 (run-local.ps1 itself not run; same jar launched directly so it could be stopped by PID)",
+        "smoke": "GET / 200 with CSP form-action none; save 201; lookup saved 200 found; +91 spaced/dashed 200 found; unknown 200 not found; abc and empty 400; GET lookup 405; Cache-Control no-store on API responses",
+        "stopped": "Only the started process was stopped; nothing listens on 6062; no phone numbers or names in the app log; unrelated java pid 8864 on 8080 untouched"
+      }
     }
   },
   "agentRuns": [
@@ -334,7 +391,7 @@
   "confluence": {
     "writes": "None."
   },
-  "lastCompletedAction": "2026-12-19 (resume): user authorized commit of groups 1-4 only; launching pr-agent in the foreground for the staged-diff secret scan and the commits. Earlier: Recorded the user's typed Stage 7 approval (CR2-007 limitation, CR-001 closed in artifacts, pid 8864 untouched) and launched the pr-agent for Stage 8. No commit, push, PR, Jira or Confluence action taken.",
+  "lastCompletedAction": "2026-12-19: Created PR #2 with the ai-generated label (verified by read-back); ran scripts\\build.ps1 (187 tests passed, jar in dist) and a smoke run on 127.0.0.1:6062 (all expected results, app stopped); recorded results in this file and pr-summary.md. No merge, Jira or Confluence action.",
   "updatedAt": "2026-12-19T00:00:00+05:30",
   "notes": [
     "Preflight results were supplied by the orchestrator and are not independently re-verified by the requirements stage, except for the clean working tree.",
